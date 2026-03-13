@@ -1,0 +1,54 @@
+<configuration>
+
+<!-- ================================
+     PENSADA PARA CLOUDWATCH
+     MDC Filter - requestId
+     Ya configurado en tu MDCFilter
+================================== -->
+
+<!-- ================================
+     Appender Console (JSON) para CloudWatch
+================================== -->
+<appender name="JSON_CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+    <encoder class="net.logstash.logback.encoder.LogstashEncoder">
+        <!-- Incluye MDC como requestId -->
+        <customFields>{"app":"recipes-api"}</customFields>
+    </encoder>
+    <!-- CUSTOM NO RECOMENDABLE PARA CLOUDWATCH
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss} [%X{requestId}] %-5level %logger{36} - %msg%n</pattern>
+        </encoder>-->
+</appender>
+
+<!-- ================================
+     Appender Rolling File (opcional)
+     Logs en archivo rotativo
+================================== -->
+<appender name="FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+    <file>logs/recipes-api.log</file>
+    <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+        <fileNamePattern>logs/recipes-api-%d{yyyy-MM-dd}.log</fileNamePattern>
+        <maxHistory>30</maxHistory>
+    </rollingPolicy>
+    <encoder class="net.logstash.logback.encoder.LogstashEncoder">
+        <customFields>{"app":"recipes-api"}</customFields>
+    </encoder>
+</appender>
+
+<!-- ================================
+     Niveles de log para paquetes específicos
+================================== -->
+<logger name="com.example.recetas" level="DEBUG" additivity="false">
+    <appender-ref ref="JSON_CONSOLE"/>
+    <appender-ref ref="FILE"/>
+</logger>
+
+<!-- ================================
+     Root logger
+================================== -->
+<root level="INFO">
+    <appender-ref ref="JSON_CONSOLE"/>
+    <appender-ref ref="FILE"/>
+</root>
+
+</configuration>
