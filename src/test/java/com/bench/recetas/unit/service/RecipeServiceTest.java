@@ -1,5 +1,6 @@
 package com.bench.recetas.unit.service;
 
+import com.bench.recetas.dto.RecipeDTO;
 import com.bench.recetas.repository.RecipeRepository;
 import com.bench.recetas.service.RecipeService;
 import org.junit.jupiter.api.BeforeEach;
@@ -28,16 +29,12 @@ class RecipeServiceTest {
     @Test
     void shouldReturnRecipesPage() {
 
-        // Arrange
-        Pageable pageable = PageRequest.of(0,10);
-        Page emptyPage = new PageImpl<>(List.of());
-
-        when(repository.findAll(pageable)).thenReturn(emptyPage);
+        when(repository.findAll()).thenReturn(null);
 
         // Act
-        Page result = service.findAll(pageable);
+        List<RecipeDTO> result = service.findAll();
 
         // Assert
-        verify(repository).findAll(pageable);
+        verify(repository).findAll();
     }
 }

@@ -7,8 +7,6 @@ import com.bench.recetas.model.Recipe;
 import com.bench.recetas.repository.RecipeRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -25,7 +23,7 @@ public class RecipeService {
         this.repository = repository;
     }
 
-    public Page<RecipeDTO> findAll(Pageable pageable) { return repository.findAll(pageable).map(RecipeMapper::toDTO); }
+    public List<RecipeDTO> findAll() { return repository.findAll().stream().map(RecipeMapper::toDTO).toList(); }
 
     public RecipeDTO save(RecipeDTO recipe) {
         log.info("Creating recipe: {}", recipe.getName());
@@ -41,11 +39,11 @@ public class RecipeService {
         return saved.stream().map(RecipeMapper::toDTO).toList();
     }
 
-    public void delete(Long id) { repository.deleteById(id); }
+    public void delete(String id) { repository.deleteById(id); }
 
-    public void deleteMany(List<Long> ids) { repository.deleteAllById(ids); }
+    public void deleteMany(List<String> ids) { repository.deleteAllById(ids); }
 
-    public RecipeDTO update(Long id, RecipeDTO recipe) {
+    public RecipeDTO update(String id, RecipeDTO recipe) {
         log.info("Updating recipe with id {}", recipe.getId());
         Recipe existing = repository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Recipe not found"));

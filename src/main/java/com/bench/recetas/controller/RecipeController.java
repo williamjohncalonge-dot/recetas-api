@@ -26,8 +26,8 @@ public class RecipeController {
     }
 
     @GetMapping
-    public ResponseEntity<Page<RecipeDTO>> getAllPageable(@PageableDefault(size = 10, sort= "name") Pageable pageable) {
-        Page<RecipeDTO> recipes = service.findAll(pageable);
+    public ResponseEntity<List<RecipeDTO>> getAll() {
+        List<RecipeDTO> recipes = service.findAll();
         return ResponseEntity.ok().body(recipes);
     }
 
@@ -45,19 +45,19 @@ public class RecipeController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> delete(@PathVariable Long id) {
+    public ResponseEntity<Void> delete(@PathVariable String id) {
         service.delete(id);
         return ResponseEntity.noContent().build();
     }
 
     @DeleteMapping("/bulk")
-    public ResponseEntity<Void> deleteMany(@RequestBody List<Long> ids) {
+    public ResponseEntity<Void> deleteMany(@RequestBody List<String> ids) {
         service.deleteMany(ids);
         return ResponseEntity.noContent().build();
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<RecipeDTO> update(@PathVariable Long id, @Valid @RequestBody RecipeDTO recipe) {
+    public ResponseEntity<RecipeDTO> update(@PathVariable String id, @Valid @RequestBody RecipeDTO recipe) {
         RecipeDTO updated = service.update(id, recipe);
         return ResponseEntity.ok(updated);
     }
