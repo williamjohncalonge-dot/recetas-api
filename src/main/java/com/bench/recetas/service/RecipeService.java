@@ -3,6 +3,7 @@ package com.bench.recetas.service;
 import com.bench.recetas.dto.RecipeDTO;
 import com.bench.recetas.exception.ResourceNotFoundException;
 import com.bench.recetas.mapper.RecipeMapper;
+import com.bench.recetas.model.PaginatedResponse;
 import com.bench.recetas.model.Recipe;
 import com.bench.recetas.repository.RecipeRepository;
 import org.slf4j.Logger;
@@ -23,7 +24,9 @@ public class RecipeService {
         this.repository = repository;
     }
 
-    public List<RecipeDTO> findAll() { return repository.findAll().stream().map(RecipeMapper::toDTO).toList(); }
+    public PaginatedResponse<RecipeDTO> findAll(int pageNumber, int pageSize) {
+        return repository.findAll(pageNumber, pageSize);
+    }
 
     public RecipeDTO save(RecipeDTO recipe) {
         log.info("Creating recipe: {}", recipe.getName());

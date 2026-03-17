@@ -1,15 +1,11 @@
 package com.bench.recetas.controller;
 
 import com.bench.recetas.dto.RecipeDTO;
-import com.bench.recetas.model.Recipe;
+import com.bench.recetas.model.PaginatedResponse;
 import com.bench.recetas.service.RecipeService;
 import jakarta.validation.Valid;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
-import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import java.net.URI;
@@ -26,8 +22,9 @@ public class RecipeController {
     }
 
     @GetMapping
-    public ResponseEntity<List<RecipeDTO>> getAll() {
-        List<RecipeDTO> recipes = service.findAll();
+    public ResponseEntity<PaginatedResponse<RecipeDTO>> getAll(@RequestParam(defaultValue = "0") int pageNumber,
+                                                               @RequestParam(defaultValue = "10") int pageSize) {
+        PaginatedResponse<RecipeDTO> recipes = service.findAll(pageNumber, pageSize);
         return ResponseEntity.ok().body(recipes);
     }
 

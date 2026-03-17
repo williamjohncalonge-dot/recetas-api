@@ -24,8 +24,8 @@ class RecipeControllerIntegrationTest {
         String json = """
             {
               "name": "Tortilla",
-              "steps": "cut potatoes, fry potatoes, mix with eggs",
-              "ingredients": "eggs, potatoes, salt",
+              "steps": ["cut potatoes", "fry potatoes", "mix with eggs"],
+              "ingredients": ["eggs", "potatoes", "salt"],
               "difficulty": "hard"
             }
             """;

@@ -1,5 +1,8 @@
 package com.bench.recetas.repository;
 
+import com.bench.recetas.dto.RecipeDTO;
+import com.bench.recetas.mapper.RecipeMapper;
+import com.bench.recetas.model.PaginatedResponse;
 import com.bench.recetas.model.Recipe;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Repository;
@@ -12,6 +15,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 @Repository
 public class RecipeRepository {
@@ -72,23 +76,14 @@ public class RecipeRepository {
         ids.forEach(this::deleteById);
     }
 
-    public List<Recipe> findAll() {
+    public PaginatedResponse<RecipeDTO> findAll(int pageNumber, int pageSize) {
+        List<Recipe> allRecipes = table.scan().items().stream()
+                .collect(Collectors.toList());
 
-        List<Recipe> result = new ArrayList<>();
-
-        table.scan().items().forEach(result::add);
-
-        return result;
+        int skip = pageNumber * pageSize;
+        List<Recipe> paginatedRecipes = allRecipes.stream().skip(skip).limit(pageSize)
+                .collect(Collectors.toList());
+        List<RecipeDTO> paginatedDTOs = paginatedRecipes.stream().map(RecipeMapper::toDTO).toList();
+        return new PaginatedResponse<>(paginatedDTOs,pageNumber,pageSize,allRecipes.size());
     }
-
-//    public List<Recipe> findAll(int limit) {
-//
-//        List<Recipe> result = new ArrayList<>();
-//
-//        table.scan(r -> r.limit(limit))
-//                .items()
-//                .forEach(result::add);
-//
-//        return result;
-//    }
 }
