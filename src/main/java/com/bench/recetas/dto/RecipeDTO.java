@@ -1,26 +1,29 @@
 package com.bench.recetas.dto;
 
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 import lombok.Data;
 
+import java.util.Set;
+
 @Data
 public class RecipeDTO {
 
-    private Long id;
+    private String id;
 
     @NotBlank(message = "Name is required")
     @Size(max = 100, message = "Name cannot exceed 100 characters")
     private String name;
 
-    @NotBlank(message = "Ingredients are required")
-    @Size(max = 1000, message = "Ingredients too long")
-    private String ingredients;
+    @NotEmpty(message = "Ingredients are required")
+    @Size(min = 1, max = 10, message = "ingredients must be no more than 10")
+    private Set<String> ingredients;
 
-    @NotBlank(message = "Steps are required")
-    @Size(max = 2000, message = "Steps too long")
-    private String steps;
+    @NotEmpty(message = "Steps are required")
+    @Size(min = 1, max = 10, message = "steps must be no more than 10")
+    private Set<String> steps;
 
     @NotBlank(message = "Difficulty is required")
     @Pattern(
@@ -31,7 +34,7 @@ public class RecipeDTO {
 
     public RecipeDTO() {}
 
-    public RecipeDTO(Long id, String name, String ingredients, String steps, String difficulty) {
+    public RecipeDTO(String id, String name, Set<String> ingredients, Set<String> steps, String difficulty) {
         this.id = id;
         this.name = name;
         this.ingredients = ingredients;

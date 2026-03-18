@@ -1,15 +1,11 @@
 package com.bench.recetas.controller;
 
 import com.bench.recetas.dto.RecipeDTO;
-import com.bench.recetas.model.Recipe;
+import com.bench.recetas.model.PaginatedResponse;
 import com.bench.recetas.service.RecipeService;
 import jakarta.validation.Valid;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
-import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import java.net.URI;
@@ -26,8 +22,9 @@ public class RecipeController {
     }
 
     @GetMapping
-    public ResponseEntity<Page<RecipeDTO>> getAllPageable(@PageableDefault(size = 10, sort= "name") Pageable pageable) {
-        Page<RecipeDTO> recipes = service.findAll(pageable);
+    public ResponseEntity<PaginatedResponse<RecipeDTO>> getAll(@RequestParam(defaultValue = "0") int pageNumber,
+                                                               @RequestParam(defaultValue = "10") int pageSize) {
+        PaginatedResponse<RecipeDTO> recipes = service.findAll(pageNumber, pageSize);
         return ResponseEntity.ok().body(recipes);
     }
 
@@ -45,19 +42,19 @@ public class RecipeController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> delete(@PathVariable Long id) {
+    public ResponseEntity<Void> delete(@PathVariable String id) {
         service.delete(id);
         return ResponseEntity.noContent().build();
     }
 
     @DeleteMapping("/bulk")
-    public ResponseEntity<Void> deleteMany(@RequestBody List<Long> ids) {
+    public ResponseEntity<Void> deleteMany(@RequestBody List<String> ids) {
         service.deleteMany(ids);
         return ResponseEntity.noContent().build();
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<RecipeDTO> update(@PathVariable Long id, @Valid @RequestBody RecipeDTO recipe) {
+    public ResponseEntity<RecipeDTO> update(@PathVariable String id, @Valid @RequestBody RecipeDTO recipe) {
         RecipeDTO updated = service.update(id, recipe);
         return ResponseEntity.ok(updated);
     }

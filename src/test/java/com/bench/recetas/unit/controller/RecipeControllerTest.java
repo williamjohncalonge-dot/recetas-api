@@ -14,8 +14,8 @@ class RecipeControllerTest {
 
         RecipeController controller = new RecipeController(service);
 
-        controller.getAllPageable(null);
+        controller.getAll(0,0);
 
-        Mockito.verify(service).findAll(null);
+        Mockito.verify(service).findAll(0,0);
     }
 }
