@@ -108,6 +108,7 @@
 						</path>
 					</annotationProcessorPaths>
 				</configuration>
+				<version>3.11.0</version>
 			</plugin>
 			<plugin>
 				<groupId>org.springframework.boot</groupId>
